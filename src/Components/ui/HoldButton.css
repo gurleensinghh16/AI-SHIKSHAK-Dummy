@@ -1,0 +1,25 @@
+button.hero-button.hold {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+.hold span { position: relative; }
+
+/* the fill that grows while holding */
+.hold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.5);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease-out;
+}
+.hold.is-holding::before { transform: scaleX(1); transition: transform 0.9s linear; }

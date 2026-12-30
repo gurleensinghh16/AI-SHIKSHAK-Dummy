@@ -1,4 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import AiBot from "../ui/AiBot";
+import TypeText from "../ui/TypeText";
+import HoldButton from "../ui/HoldButton";
 import { heroData } from "../../data/aidata";
 import "./Hero.css";
 
@@ -11,6 +14,7 @@ const clamp = (n: number) => Math.min(Math.max(n, 0), 1);
 const ease = (n: number) => n * n * (3 - 2 * n);
 
 export default function Hero() {
+  const [open, setOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -49,6 +53,7 @@ export default function Hero() {
       content.style.opacity = String(show);
       content.style.transform = `translateY(${(1 - show) * 40}px)`;
       content.style.visibility = show === 0 ? "hidden" : "visible";
+      setOpen(show > 0.8);
     };
 
     // glide towards the scroll position instead of jumping to it
@@ -87,24 +92,41 @@ export default function Hero() {
     <section id="hero" className="hero" ref={sectionRef}>
       <div className="hero-stage" ref={stageRef}>
         <div className="hero-back">
-          <div ref={contentRef}>
-            <p className="hero-badge">{heroData.badge}</p>
-            <h1>
-              {heroData.titleTop}
-              <br />
-              <span>{heroData.titleBottom}</span>
-            </h1>
-            <p className="hero-text">{heroData.text}</p>
-            <a href="#pricing" className="hero-button">{heroData.button}</a>
+          <div ref={contentRef} className="hero-content">
+            <AiBot active={open} />
+            <div className="hero-copy">
+              <p className="hero-badge">{heroData.badge}</p>
+              <h1>
+                {heroData.titleTop}
+                <br />
+                <span>{heroData.titleBottom}</span>
+              </h1>
+              <p className="hero-tagline">{heroData.tagline}</p>
+              <p className="hero-text">
+                <TypeText text={heroData.text} start={open} keepCursor />
+              </p>
+                            <div className="hero-actions">
+                <HoldButton onComplete={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}>
+                  {heroData.button}
+                </HoldButton>
+                <a href="#feedback" className="hero-ghost">▶ See feedback</a>
+              </div>
+              <ul className="hero-points">
+                <li className="hero-offer">{heroData.offer}</li>
+                {heroData.points.map((point) => (
+                  <li key={point}>✓ {point}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
         <svg ref={svgRef} className="hero-cover" viewBox="-238 -40 1300 820" role="img" aria-label="AI Shikshak">
           <defs>
             <linearGradient id="brand" gradientUnits="userSpaceOnUse" x1="180" y1="140" x2="650" y2="460">
-              <stop offset="0" stopColor="#7dd3fc" />
-              <stop offset="0.5" stopColor="#3b82f6" />
-              <stop offset="1" stopColor="#6366f1" />
+                            <stop offset="0" stopColor="#4ade80" />
+              <stop offset="0.5" stopColor="#2dd4bf" />
+              <stop offset="1" stopColor="#22d3ee" />
             </linearGradient>
             <mask id="hole" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="11000" height="11000">
               <rect x="-5000" y="-5000" width="11000" height="11000" fill="white" />
@@ -112,7 +134,7 @@ export default function Hero() {
             </mask>
           </defs>
 
-          <rect x="-5000" y="-5000" width="11000" height="11000" fill="#050a18" mask="url(#hole)" />
+          <rect x="-5000" y="-5000" width="11000" height="11000" fill="#080b0e" mask="url(#hole)"/>
 
           <g className="hero-letters" stroke="url(#brand)">
             <path d="M215 430 L340 170 L465 430" pathLength="1" />

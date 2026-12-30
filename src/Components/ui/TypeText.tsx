@@ -3,7 +3,15 @@ import { useReducedMotion } from 'motion/react'
 import './TypeText.css'
 
 // types the text one letter at a time once "start" becomes true
-export default function TypeText({ text, start, speed = 30, keepCursor = false, onDone }) {
+type Props = {
+  text: string
+  start: boolean
+  speed?: number
+  keepCursor?: boolean
+  onDone?: () => void
+}
+
+export default function TypeText({ text, start, speed = 30, keepCursor = false, onDone }: Props) {
   const reduceMotion = useReducedMotion()
   const [typed, setTyped] = useState(0)
   const count = reduceMotion ? text.length : typed
