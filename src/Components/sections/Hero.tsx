@@ -182,7 +182,7 @@ export default function Hero() {
                     {heroData.button}
                   </HoldButton>
                 </div>
-                <a href="#feedback" className="hero-ghost">▶ See feedback</a>
+                <a href="#feedback" className="hero-ghost">▶️ See feedback</a>
               </div>
             </div>
           </div>
