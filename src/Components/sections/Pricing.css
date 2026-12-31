@@ -1,0 +1,58 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;1,8..60,300&display=swap");
+
+.pricing { position: relative; isolation: isolate; overflow: hidden; padding: 110px 24px 140px; background: #070808; color: #f4f7f8; font-family: "Inter", system-ui, sans-serif; }
+.pr-waves { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+.pr-head { margin-bottom: 56px; text-align: center; }
+.pr-head p { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #2dd4bf; }
+.pricing .pr-head h2 { margin: 16px 0 0; font-family: "Source Serif 4", Georgia, serif; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 300; line-height: 1.1; }
+.pr-head h2 span { font-style: italic; background: linear-gradient(90deg, #4ade80, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.pr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 1120px; margin: 0 auto; align-items: stretch; }
+
+/* frosted glass */
+.pr-card {
+  --x: 50%;
+  --y: 0%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 28px;
+  border: 1px solid #ffffff24;
+  border-radius: 32px;
+  background:
+    radial-gradient(260px circle at var(--x) var(--y), #5eead421, transparent 70%),
+    linear-gradient(160deg, #ffffff14, #ffffff05 50%, #ffffff0d);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  backdrop-filter: blur(12px) saturate(170%);
+  box-shadow: inset 0 1px 0 #ffffff33, inset 0 -12px 30px #ffffff08, 0 30px 70px #000a;
+  transition: transform 0.35s, border-color 0.35s;
+}
+.pr-card:hover { transform: translateY(-8px); border-color: #2dd4bf99; }
+.pr-card.featured { border-color: #2dd4bf80; box-shadow: inset 0 1px 0 #ffffff40, 0 0 50px #2dd4bf33, 0 30px 70px #000a; }
+
+.pr-top { position: relative; padding: 24px 22px; border: 1px solid #ffffff14; border-radius: 24px; background: linear-gradient(135deg, #00000080, #0f766e2e); }
+.featured .pr-top { background: linear-gradient(135deg, #000000a6 30%, #0f766e99); }
+.pr-top em { position: absolute; top: 20px; right: 18px; padding: 5px 12px; border-radius: 99px; background: #2dd4bf26; color: #5eead4; font-size: 12px; font-style: normal; font-weight: 600; }
+.pricing .pr-top h3 { margin: 0 0 6px; font-family: "Source Serif 4", Georgia, serif; font-size: 1.9rem; font-weight: 300; }
+.pr-top p { margin: 0; min-height: 3em; line-height: 1.5; color: #aab6bc; }
+.pr-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; margin-top: 18px; }
+.pr-price sup { align-self: flex-start; font-size: 1.5rem; font-weight: 600; }
+.pr-price b { font-size: 3.6rem; font-weight: 600; line-height: 1; }
+.pr-price small { margin-left: 8px; font-size: 14px; color: #aab6bc; }
+
+.pr-button { margin: 20px 14px; padding: 15px; border: 1px solid #ffffff2e; border-radius: 99px; background: #ffffff12; box-shadow: inset 0 1px 0 #ffffff40; color: #f4f7f8; font-weight: 600; text-align: center; text-decoration: none; transition: box-shadow 0.25s, background-color 0.25s; }
+.pr-button:hover { background-color: #2dd4bf33; box-shadow: inset 0 1px 0 #ffffff55, 0 0 24px #2dd4bf66; }
+.featured .pr-button { background: linear-gradient(90deg, #4ade80, #2dd4bf); color: #04110f; }
+.pr-button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+
+.pr-card ul { display: grid; gap: 14px; margin: 0 14px; padding: 20px 0 0; border-top: 1px solid #ffffff1a; list-style: none; }
+.pr-card li { display: flex; align-items: center; gap: 12px; color: #dbe3e7; line-height: 1.4; }
+.pr-card li::before { content: "✓"; flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid #2dd4bf; border-radius: 50%; color: #5eead4; font-size: 11px; }
+
+@media (max-width: 900px) {
+  .pricing { padding: 80px 16px 100px; }
+  .pr-grid { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pr-card, .pr-button { transition: none; }
+}

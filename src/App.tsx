@@ -5,6 +5,7 @@ import HowItWorks from "./Components/sections/HowItWorks.tsx";
 import WhyUs from "./Components/sections/WhyUs";
 import Feedback from "./Components/sections/Feedback.tsx";
 import Footer from "./Components/layout/Footer.tsx";
+import Pricing from "./Components/sections/Pricing.tsx";
 export default function App() {
   return (
     <>
@@ -15,7 +16,7 @@ export default function App() {
       <HowItWorks/>
       <WhyUs/>
       <Feedback />
-        <section id="pricing" className="placeholder">Pricing</section>
+      <Pricing />
       </main>
       <Footer/>
     </>
