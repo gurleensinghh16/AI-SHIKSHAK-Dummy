@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { navLinks } from "../../data/aidata";
 import "./Navbar.css";
@@ -30,6 +30,32 @@ export default function Navbar() {
       dir: !b.show ? "none" : left > b.left ? "right" : "left",
     }));
   }
+  useEffect(() => {
+  let last: number | null = null;
+
+  const onScroll = () => {
+    let found: number | null = null;
+    let closest = -Infinity;
+    navLinks.forEach((link, i) => {
+      const top = document.getElementById(link.href.slice(1))?.getBoundingClientRect().top;
+      // the section that most recently passed the upper part of the screen
+      if (top !== undefined && top <= window.innerHeight * 0.4 && top > closest) {
+        closest = top;
+        found = i;
+      }
+    });
+
+    if (found !== last) {
+      last = found;
+      setActive(found);
+      moveTo(found);
+    }
+  };
+
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => window.removeEventListener("scroll", onScroll);
+}, []);
 
   // soft light that follows the mouse on the glass
   function glow(e: MouseEvent<HTMLElement>) {

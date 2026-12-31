@@ -206,3 +206,6 @@ section[id] { scroll-margin-top: 80px; }
 }
 .navbar .nav-button:active { transform: scale(0.97); box-shadow: none; }
 .navbar .nav-button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+.navbar .blob {
+  border-radius: 999px !important;
+}

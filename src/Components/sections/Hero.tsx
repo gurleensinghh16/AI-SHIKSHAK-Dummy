@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import AiBot from "../ui/AiBot";
 import TypeText from "../ui/TypeText";
 import HoldButton from "../ui/HoldButton";
+import CursorTilt from "../ui/CursorTilt";
 import { heroData } from "../../data/aidata";
 import "./Hero.css";
 
@@ -96,7 +97,7 @@ export default function Hero() {
       <header className="hero-head">
         <p className="hero-badge">{heroData.badge}</p>
         <h1>
-          <TypeText text={heroData.titleTop} start={open} speed={55} onDone={() => setTopDone(true)} />
+          <TypeText text={heroData.titleTop} start={open} speed={55} keepCursor onDone={() => setTopDone(true)} />
           <br />
           <span className="hero-line2">
             <TypeText text={heroData.titleBottom} start={topDone} speed={55} keepCursor />
@@ -117,9 +118,13 @@ export default function Hero() {
 
         <div className="phone">
           <div className="phone-screen">
+            <p className="phone-status">AI interviewer is ready</p>
             <div className="phone-bot">
+              <CursorTilt>
               <AiBot active={open} />
+              </CursorTilt>
             </div>
+            <p className="phone-question">“Tell me about yourself.”</p>
           </div>
         </div>
 
