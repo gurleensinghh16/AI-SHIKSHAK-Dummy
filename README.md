@@ -1,75 +1,68 @@
-# React + TypeScript + Vite
+# AI Shikshak
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A landing page redesign for [AI Shikshak](https://aishikshak.com), an AI voice mock interview platform for mock interviews, DSA rounds and IELTS Speaking practice.
 
-Currently, two official plugins are available:
+**Live demo:** https://gurleensinghh16.github.io/AI-SHIKSHAK-Dummy/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Scroll-driven intro that zooms through the “AI” lettering into the hero
+- Typing headline and a cursor-reactive AI bot inside a phone mockup
+- Navbar with a sliding highlight that follows the current section
+- Practice modes shown as an expanding slider
+- “How it works” as a sticky, scroll-controlled card stack
+- “Why us” comparison with a head-to-head reveal and blur-up heading
+- Responsive layout for desktop and mobile
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React and TypeScript
+- Vite
+- Motion
+- Plain CSS
+- GitHub Actions and GitHub Pages for deployment
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+You need Node.js (a current LTS version) and npm.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/gurleensinghh16/AI-SHIKSHAK-Dummy.git
+cd AI-SHIKSHAK-Dummy
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The app runs at the address Vite prints, usually http://localhost:5173.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Creates a production build in `dist` |
+| `npm run preview` | Serves the production build locally |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
 ```
+src
+├── Components
+│   ├── layout      # Navbar
+│   ├── sections    # Hero, Modes, HowItWorks, WhyUs
+│   └── ui          # AiBot, BlurUp, CursorTilt, HoldButton, TypeText
+├── assets          # Images and logo
+├── data            # Site text (aidata.ts)
+├── App.tsx
+└── main.tsx
+```
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the app and publishes it to GitHub Pages.
+
+The `base` option in `vite.config.ts` must match the repository name.
+
+## Roadmap
+
+- Feedback section
+- Pricing section
+- Final call to action
