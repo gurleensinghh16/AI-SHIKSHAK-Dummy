@@ -1,12 +1,14 @@
 import Navbar from "./Components/layout/Navbar";
 import Hero from "./Components/sections/Hero"; 
+import Modes from "./Components/sections/Modes";
+
 export default function App() {
   return (
     <>
       <Navbar />
       <main>
         <Hero/>
-        <section id="modes" className="placeholder">Practice modes</section>
+      <Modes />
         <section id="how" className="placeholder">How it works</section>
         <section id="why" className="placeholder">Why us</section>
         <section id="feedback" className="placeholder">Feedback</section>

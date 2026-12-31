@@ -209,3 +209,5 @@ section[id] { scroll-margin-top: 80px; }
 .navbar .blob {
   border-radius: 999px !important;
 }
+.navbar .brand-logo { width: 44px; height: 44px; object-fit: contain; }
+.navbar .brand-name b { background-image: linear-gradient(90deg, #4ade80, #22d3ee); }

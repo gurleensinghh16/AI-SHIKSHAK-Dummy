@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,200;1,200&display=swap");
+.modes {
+  padding: 110px max(20px, calc((100% - 1100px) / 2)) 80px;
+  background: #080b0e;
+  color: #f4f7f8;
+  font-family: "Inter", system-ui, sans-serif;
+  text-align: left;
+}
+.modes-label { color: #22d3ee; font-size: 13px; letter-spacing: 0.2em; }
+.modes h2 { margin: 8px 0 16px; font-size: clamp(2rem, 5vw, 4rem); color: inherit; line-height: 1.1; }
+.modes h2 span {
+  font-style: italic;
+  background: linear-gradient(90deg, #4ade80, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.modes-text { max-width: 620px; margin: 0 0 40px; color: #c3ced4; line-height: 1.6; }
+
+.modes-slider { display: flex; gap: 14px; height: 470px; }
+.mode {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 26px;
+  border: 1px solid #ffffff1a;
+  border-radius: 90px;
+  background: radial-gradient(circle at 50% 0, color-mix(in srgb, var(--c) 28%, transparent), transparent 65%), #0d1217;
+  cursor: pointer;
+  transition: flex-grow 0.6s ease, border-radius 0.6s ease, border-color 0.3s;
+}
+.mode.open { flex-grow: 3.2; border-radius: 48px; border-color: var(--c); cursor: default; }
+.mode-icon { margin-bottom: auto; align-self: center; font-size: 44px; color: var(--c); }
+.mode h3 { margin: 0; text-align: center; }
+.mode h3 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 1.6rem; cursor: pointer; }
+.mode.open h3 { text-align: left; }
+
+.mode-body { max-height: 0; opacity: 0; visibility: hidden; transition: max-height 0.6s ease, opacity 0.3s, visibility 0.6s; }
+.mode.open .mode-body { max-height: 330px; opacity: 1; visibility: visible; }
+.mode-body p { max-width: 460px; color: #c3ced4; line-height: 1.6; }
+.mode-body ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.mode-body li { padding: 8px 14px; border: 1px solid #ffffff1f; border-radius: 12px; background: #ffffff0a; font-size: 13px; }
+.mode-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mode-foot small { color: #8a979f; }
+.mode-foot a { color: var(--c); text-decoration: none; }
+
+.modes-arrows { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.modes-arrows button { width: 44px; height: 44px; border: 1px solid #ffffff26; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.modes-arrows button:hover { border-color: #2dd4bf; }
+.modes-links { margin-top: 48px; text-align: center; color: #4ade80; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .modes-slider { flex-direction: column; height: auto; }
+  .mode, .mode.open { flex: none; border-radius: 28px; padding: 22px; }
+  .mode-icon { margin-bottom: 12px; }
+  .modes-arrows { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mode, .mode-body { transition: none; }
+}
+
+/* dark fade behind the navbar so content passes under it */
+.navbar::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 90px;
+  z-index: -1;
+  background: linear-gradient(#080b0e 65%, transparent);
+  pointer-events: none;
+}
+
+.mode-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.modes-slider { height: 440px; }
+.mode h3 button { white-space: nowrap; }
+.mode:not(.open) h3 button { font-size: 1.25rem; }
+.modes-links { color: #8a979f; }
+
+@media (max-width: 760px) {
+  .modes-slider { height: auto; }
+}
+@media (min-width: 761px) {
+  .modes { padding-top: 90px; }
+  .modes-slider { height: 400px; }
+}
+/* continue the hero glow, then fade to dark */
+.modes {
+  background:
+    radial-gradient(90% 480px at 50% 0, #0f766e, transparent 75%),
+    #080b0e;
+}
+/* Montserrat for the modes content */
+.modes,
+.modes .mode h3,
+.modes button {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 200;
+}
+.modes-text,
+.mode-body p { font-size: 1.05rem; }

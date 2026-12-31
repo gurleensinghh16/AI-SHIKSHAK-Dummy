@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { navLinks } from "../../data/aidata";
+import logo from "../../assets/logo.svg";
 import "./Navbar.css";
 
 type Blob = { left: number; right: number; show: boolean; dir: "left" | "right" | "none" };
@@ -69,7 +70,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <a href="#" className="brand" onClick={() => { setActive(null); moveTo(null); }}>
-        <span className="orbit" aria-hidden="true"><i /></span>
+        <img src={logo} alt="" className="brand-logo" />
         <span className="brand-name"><b>AI</b> Shikshak</span>
       </a>
 
