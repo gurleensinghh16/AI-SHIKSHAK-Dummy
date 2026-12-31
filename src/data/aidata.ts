@@ -48,4 +48,4 @@ export const modesData = {
     "AI mock interview for 15 IT roles",
     "IELTS Speaking practice with an AI examiner",
   ],
-};
+}; 
