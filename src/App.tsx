@@ -4,6 +4,7 @@ import Modes from "./Components/sections/Modes";
 import HowItWorks from "./Components/sections/HowItWorks.tsx";
 import WhyUs from "./Components/sections/WhyUs";
 import Feedback from "./Components/sections/Feedback.tsx";
+import Footer from "./Components/layout/Footer.tsx";
 export default function App() {
   return (
     <>
@@ -15,9 +16,8 @@ export default function App() {
       <WhyUs/>
       <Feedback />
         <section id="pricing" className="placeholder">Pricing</section>
-        <section id="cta" className="placeholder">Final call to action</section>
       </main>
-      {/* Footer */}
+      <Footer/>
     </>
   );
 }
